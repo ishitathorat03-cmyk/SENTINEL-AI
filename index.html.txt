@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>PhishShield AI</title>
+</head>
+<body>
+
+<h2>PhishShield AI 🔐</h2>
+
+<textarea id="inputText" rows="5" cols="50" placeholder="Paste suspicious message here"></textarea><br><br>
+
+<button onclick="checkPhishing()">Check Message</button>
+
+<h3 id="result"></h3>
+<ul id="reasons"></ul>
+
+<script>
+function checkPhishing() {
+    let message = document.getElementById("inputText").value.toLowerCase();
+
+    let risk = "LOW";
+    let reasons = [];
+
+    let suspiciousWords = ["urgent", "bank", "password", "otp", "click", "verify"];
+
+    suspiciousWords.forEach(word => {
+        if (message.includes(word)) {
+            risk = "HIGH";
+            reasons.push("Contains suspicious word: " + word);
+        }
+    });
+
+    if (message.includes("http") || message.includes("www")) {
+        risk = "HIGH";
+        reasons.push("Contains a suspicious link");
+    }
+
+    document.getElementById("result").innerText = "Risk Level: " + risk;
+
+    let list = document.getElementById("reasons");
+    list.innerHTML = "";
+
+    reasons.forEach(r => {
+        let li = document.createElement("li");
+        li.innerText = r;
+        list.appendChild(li);
+    });
+}
+</script>
+
+</body>
+</html>
